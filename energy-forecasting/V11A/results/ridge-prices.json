@@ -1,0 +1,51 @@
+{
+  "overall": {
+    "n": 8760,
+    "mae": 7.446021894661285,
+    "rmse": 11.664328263481478,
+    "bias": -0.23108704809729158
+  },
+  "negative": {
+    "n": 145,
+    "mae": 38.27557529799739,
+    "rmse": 45.85217797518191,
+    "bias": 38.27557529799739
+  },
+  "spike": {
+    "n": 240,
+    "mae": 24.212494411871912,
+    "rmse": 28.97533820421645,
+    "bias": -23.76938147306704
+  },
+  "max_difference": 8.029132914089132e-13,
+  "model": "ridge",
+  "track": "prices",
+  "seconds": 4.237069099966902,
+  "peak_MiB": 151.421875,
+  "spike_threshold": 72.83,
+  "sha256": "26630e3f5ed55cb9890db7af8c4f24fb7256a7f02c8842c26789111da938fdc4",
+  "code": "437fd2987064a28ac5eeb955ded386ecf7a4783fe6ebd357dbfff92073461381",
+  "data": "e421cf4eb160cecfec6c7c8222e7168b3c751d0dd6771ba21401784f3f2a4565",
+  "window_days": 730,
+  "refit": "first day of year and Mondays",
+  "period": "2017 retrospective",
+  "parameters": {
+    "memory": "None",
+    "steps": "[('standardscaler', StandardScaler()), ('ridge', Ridge(alpha=10))]",
+    "transform_input": "None",
+    "verbose": "False",
+    "standardscaler": "StandardScaler()",
+    "ridge": "Ridge(alpha=10)",
+    "standardscaler__copy": "True",
+    "standardscaler__with_mean": "True",
+    "standardscaler__with_std": "True",
+    "ridge__alpha": "10",
+    "ridge__copy_X": "True",
+    "ridge__fit_intercept": "True",
+    "ridge__max_iter": "None",
+    "ridge__positive": "False",
+    "ridge__random_state": "None",
+    "ridge__solver": "auto",
+    "ridge__tol": "0.0001"
+  }
+}

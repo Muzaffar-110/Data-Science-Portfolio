@@ -1,0 +1,50 @@
+{
+  "overall": {
+    "n": 8760,
+    "mae": 6.035131614793613,
+    "rmse": 9.643618174953758,
+    "bias": -2.4387016034374454
+  },
+  "negative": {
+    "n": 145,
+    "mae": 28.766811582868407,
+    "rmse": 37.82883004749281,
+    "bias": 28.47777934174516
+  },
+  "spike": {
+    "n": 240,
+    "mae": 22.79673622658302,
+    "rmse": 26.967854249211967,
+    "bias": -22.579289937152488
+  },
+  "model": "ridge",
+  "track": "renewables",
+  "seconds": 4.934176500013564,
+  "peak_MiB": 151.0,
+  "spike_threshold": 72.83,
+  "sha256": "a73ab7e55a40ff503700ce2f5bdc557332d1c551132b1137cd083f2edecfc401",
+  "code": "437fd2987064a28ac5eeb955ded386ecf7a4783fe6ebd357dbfff92073461381",
+  "data": "e421cf4eb160cecfec6c7c8222e7168b3c751d0dd6771ba21401784f3f2a4565",
+  "window_days": 730,
+  "refit": "first day of year and Mondays",
+  "period": "2017 retrospective",
+  "parameters": {
+    "memory": "None",
+    "steps": "[('standardscaler', StandardScaler()), ('ridge', Ridge(alpha=10))]",
+    "transform_input": "None",
+    "verbose": "False",
+    "standardscaler": "StandardScaler()",
+    "ridge": "Ridge(alpha=10)",
+    "standardscaler__copy": "True",
+    "standardscaler__with_mean": "True",
+    "standardscaler__with_std": "True",
+    "ridge__alpha": "10",
+    "ridge__copy_X": "True",
+    "ridge__fit_intercept": "True",
+    "ridge__max_iter": "None",
+    "ridge__positive": "False",
+    "ridge__random_state": "None",
+    "ridge__solver": "auto",
+    "ridge__tol": "0.0001"
+  }
+}

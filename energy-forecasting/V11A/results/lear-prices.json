@@ -1,0 +1,52 @@
+{
+  "overall": {
+    "n": 8760,
+    "mae": 6.633928472389157,
+    "rmse": 10.701153269976338,
+    "bias": -0.029374525945139857
+  },
+  "negative": {
+    "n": 145,
+    "mae": 32.04556603731932,
+    "rmse": 39.91086576889867,
+    "bias": 29.68243526520234
+  },
+  "spike": {
+    "n": 240,
+    "mae": 22.03455077671023,
+    "rmse": 26.453572589586937,
+    "bias": -21.471890862614888
+  },
+  "model": "lear",
+  "track": "prices",
+  "seconds": 9.27631470002234,
+  "peak_MiB": 150.859375,
+  "spike_threshold": 72.83,
+  "sha256": "9754736f312e15e897fab493af14586bfd4424cd05bd2623dbe59d7b368d7445",
+  "code": "437fd2987064a28ac5eeb955ded386ecf7a4783fe6ebd357dbfff92073461381",
+  "data": "e421cf4eb160cecfec6c7c8222e7168b3c751d0dd6771ba21401784f3f2a4565",
+  "window_days": 730,
+  "refit": "first day of year and Mondays",
+  "period": "2017 retrospective",
+  "parameters": {
+    "memory": "None",
+    "steps": "[('standardscaler', StandardScaler()), ('lasso', Lasso(alpha=0.35, max_iter=10000))]",
+    "transform_input": "None",
+    "verbose": "False",
+    "standardscaler": "StandardScaler()",
+    "lasso": "Lasso(alpha=0.35, max_iter=10000)",
+    "standardscaler__copy": "True",
+    "standardscaler__with_mean": "True",
+    "standardscaler__with_std": "True",
+    "lasso__alpha": "0.35",
+    "lasso__copy_X": "True",
+    "lasso__fit_intercept": "True",
+    "lasso__max_iter": "10000",
+    "lasso__positive": "False",
+    "lasso__precompute": "False",
+    "lasso__random_state": "None",
+    "lasso__selection": "cyclic",
+    "lasso__tol": "0.0001",
+    "lasso__warm_start": "False"
+  }
+}

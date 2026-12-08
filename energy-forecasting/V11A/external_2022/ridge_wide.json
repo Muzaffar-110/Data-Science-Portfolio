@@ -1,0 +1,25 @@
+{
+  "overall": {
+    "n": 8760,
+    "mae": 41.93588485663257,
+    "rmse": 58.61006740206395,
+    "bias": 0.9988731761766473
+  },
+  "threshold": 292.0,
+  "prices_sha256": "24d60b43e830ec9381a58ba15f01c2ad7f66b9da83afc00127e9dafc31813f77",
+  "ledger": "323c145bc414615610eb879aa48cf3f9b8bd37a44b64f7fc6278d57c4e27429a",
+  "code": "fa86860b23f6bcc123ce352d7bc3a8d78caefe8f74febccd6c16bff3c53fa2b7",
+  "source_blob": "2d22a6c2c7e78c6fb2512d83c9f56e18e790dc29",
+  "negative": {
+    "n": 69,
+    "mae": 56.790593969653656,
+    "rmse": 78.5839773237746,
+    "bias": 53.32676310169933
+  },
+  "spike": {
+    "n": 2486,
+    "mae": 48.87009933147273,
+    "rmse": 64.0542743229849,
+    "bias": -27.295120631319357
+  }
+}

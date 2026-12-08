@@ -1,0 +1,55 @@
+{
+  "overall": {
+    "n": 8760,
+    "mae": 5.059961491937152,
+    "rmse": 9.063043555163231,
+    "bias": -1.5668660303196158
+  },
+  "negative": {
+    "n": 145,
+    "mae": 28.05289713006553,
+    "rmse": 39.15126907638283,
+    "bias": 27.27004098646377
+  },
+  "spike": {
+    "n": 240,
+    "mae": 26.26600774728321,
+    "rmse": 31.535548740442067,
+    "bias": -25.591124396032896
+  },
+  "model": "lightgbm",
+  "track": "both",
+  "seconds": 558.3194895999623,
+  "peak_MiB": 171.25390625,
+  "spike_threshold": 72.83,
+  "sha256": "cfaeb8a69fdeec3fd7ac3bfa0d5e01444210035edc8ad538e3cd6815736e9472",
+  "code": "437fd2987064a28ac5eeb955ded386ecf7a4783fe6ebd357dbfff92073461381",
+  "data": "e421cf4eb160cecfec6c7c8222e7168b3c751d0dd6771ba21401784f3f2a4565",
+  "window_days": 730,
+  "refit": "first day of year and Mondays",
+  "period": "2017 retrospective",
+  "parameters": {
+    "boosting_type": "gbdt",
+    "class_weight": "None",
+    "colsample_bytree": "1.0",
+    "importance_type": "split",
+    "learning_rate": "0.05",
+    "max_depth": "-1",
+    "min_child_samples": "25",
+    "min_child_weight": "0.001",
+    "min_split_gain": "0.0",
+    "n_estimators": "60",
+    "n_jobs": "1",
+    "num_leaves": "7",
+    "objective": "None",
+    "random_state": "1729",
+    "reg_alpha": "0.0",
+    "reg_lambda": "0.0",
+    "subsample": "1.0",
+    "subsample_for_bin": "200000",
+    "subsample_freq": "0",
+    "verbosity": "-1",
+    "deterministic": "True",
+    "force_col_wise": "True"
+  }
+}

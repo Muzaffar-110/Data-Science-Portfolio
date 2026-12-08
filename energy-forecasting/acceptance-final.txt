@@ -1,0 +1,21 @@
+test_experiments_and_slices (test_benchmark.Audit.test_experiments_and_slices) ... ok
+test_future_mutation (test_benchmark.Audit.test_future_mutation) ... ok
+test_immutable_reference (test_benchmark.Audit.test_immutable_reference) ... ok
+test_metrics_fixture (test_benchmark.Audit.test_metrics_fixture) ... ok
+test_schedule (test_benchmark.Audit.test_schedule) ... ok
+test_train_and_predict_ignores_unavailable_prices_and_realizations (test_origin.ForecastOrigin.test_train_and_predict_ignores_unavailable_prices_and_realizations) ... ok
+test_dashboard_reconciles (test_portfolio.PortfolioAudit.test_dashboard_reconciles) ... ok
+test_temporal_ledgers (test_portfolio.PortfolioAudit.test_temporal_ledgers) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 1.417s
+
+OK
+test_accepted_files (test_release.Release.test_accepted_files) ... ok
+test_release_metrics (test_release.Release.test_release_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 4.953s
+
+OK
+PASS: offline navigation, four point forecasts, six interval summaries, ten model choices and three diagnostic breakdowns.
