@@ -1,11 +1,11 @@
 # Data Science & Quantitative Research Portfolio
 
 **Muzaffar Mahamood**  
-Applied Data Science · Analytics · Forecasting
+Applied Data Science · Analytics · Forecasting · Business Intelligence
 
-I build reproducible analytical projects that turn historical data into clear, testable findings. My current work focuses on electricity market forecasting, model evaluation and communicating results through an offline dashboard and research documentation.
+I build reproducible analytical projects that turn historical data into clear, testable findings. My work spans electricity market forecasting, e-commerce business intelligence and communicating results through research documentation and offline dashboards.
 
-## Featured project
+## Featured projects
 
 ### [Energy Market Intelligence & Quantitative Forecasting](energy-forecasting/)
 
@@ -18,13 +18,26 @@ A CPU-only study of hourly day-ahead electricity prices. It compares statistical
 
 **Explore the project:** [Project overview](energy-forecasting/README.md) · [Research findings](energy-forecasting/RESEARCH.md) · [Portfolio summary](energy-forecasting/SUMMARY.md) · [Evaluation audit](energy-forecasting/AUDIT.md) · [Reproduction guide](energy-forecasting/REPRODUCE.md) · [Open the offline dashboard](energy-forecasting/Dashboard.html)
 
+### [Olist Commercial & Operational Intelligence](olist-business-intelligence/)
+
+A reproducible analysis of 99,441 Brazilian marketplace orders using Power BI modeling assets, SQL reconciliation, customer RFM, seller/category performance and delivery-review analysis.
+
+- Item-price merchandise GMV totals **R$13.59 million** across all statuses; delivered-order GMV is **R$13.22 million**.
+- **8.1%** of delivered orders with delivery dates arrived after the estimate.
+- Late deliveries averaged **2.57/5** in reviews versus **4.29/5** for on-time or early deliveries; this is descriptive association, not a causal result.
+- Includes a four-page offline dashboard, study guide and reproducible scripts. Raw source data is excluded under its noncommercial share-alike license.
+- No profitability claim is made because cost and margin data are not available. Power BI Desktop was unavailable for native report rendering; the included dashboard is HTML, with Power Query/DAX/model authoring assets.
+
+**Explore the project:** [Project overview](olist-business-intelligence/README.md) · [Verified findings](olist-business-intelligence/docs/FINDINGS.md) · [Data model](olist-business-intelligence/powerbi/MODEL.md) · [Offline dashboard](olist-business-intelligence/Dashboard.html) · [Study guide](olist-business-intelligence/docs/STUDY_GUIDE.md)
+
 ## Technical skills demonstrated
 
-- **Programming and data:** Python, pandas, NumPy
+- **Programming and data:** Python, JavaScript/Node.js, pandas, NumPy
+- **Analytics and BI:** SQL, Power BI, Power Query, DAX, data modeling
 - **Forecasting and machine learning:** Ridge regression, Lasso, LightGBM, time-series backtesting
-- **Evaluation:** MAE and RMSE analysis, subgroup diagnostics, moving-block bootstrap, empirical prediction intervals
+- **Evaluation:** MAE and RMSE analysis, subgroup diagnostics, moving-block bootstrap, empirical prediction intervals, key-grain reconciliation
 - **Reproducible research:** chronological validation, leakage checks, documented assumptions, source and result hashes
-- **Communication:** research reports, model comparison tables and a standalone HTML dashboard
+- **Communication:** research reports, model comparison tables and standalone HTML dashboards
 
 ## Contact
 
