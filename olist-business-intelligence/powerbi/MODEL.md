@@ -6,7 +6,7 @@ The source environment did not include Power BI Desktop, so no native report fil
 
 | Table | Grain | Notes |
 |---|---|---|
-| `DimOrder` | One row per `order_id` | Contains dates, status, `customer_unique_id` and `delivery_variance_days = actual delivery - estimate` |
+| `DimOrder` | One row per `order_id` | Contains dates, status, `customer_unique_id`, `order_purchase_date` and `delivery_variance_days = actual delivery - estimate` |
 | `DimCustomer` | One row per `customer_unique_id` | Customer identity is observed/anonymized, not a verified legal identity |
 | `FactOrderItems` | One row per (`order_id`, `order_item_id`) | Merchandise price, freight, product and seller keys |
 | `FactPayments` | One source row per (`order_id`, `payment_sequential`) | Never join raw payments directly to raw items |
@@ -25,7 +25,7 @@ erDiagram
   DimOrder ||--o{ FactReviews : order_id
   DimProduct ||--o{ FactOrderItems : product_id
   DimSeller ||--o{ FactOrderItems : seller_id
-  DimDate ||--o{ DimOrder : purchase_date
+  DimDate ||--o{ DimOrder : order_purchase_date
 ```
 
 Set one-to-many cardinality and single-direction filtering from dimensions into facts. `DimCustomer` filters `DimOrder`, which filters each fact. Do not create relationships between item, payment and review facts. Use `DimOrder` as the common order bridge. For approval, carrier handoff, actual delivery and estimate dates, either create separate role-playing date dimensions or use inactive date relationships with explicit measures.
@@ -35,6 +35,8 @@ Set one-to-many cardinality and single-direction filtering from dimensions into 
 ## Power Query steps
 
 `PowerQuery.m` imports the local CSVs, applies types, joins the order-level customer key, translates product categories and creates order-level payment/review aggregates. Keep raw `FactPayments` and `FactReviews` only if transaction/review detail is required. Use order aggregates for order-grain comparisons. Avoid a wide denormalized fact combining items, payments and reviews.
+
+Paste `PowerQuery.m` into a blank query named `OlistSource` after changing `DataFolder` to the local absolute path. It returns a record of prepared tables. Create one referenced query per table with expressions such as `= OlistSource[DimOrder]`, `= OlistSource[FactOrderItems]` and `= OlistSource[DimProduct]`; load the required tables and create the relationships above. Create a calendar table in DAX or Power Query and relate its date to `DimOrder[order_purchase_date]`.
 
 ## Four report pages
 

@@ -28,7 +28,8 @@ let
     OrdersWithCustomer = Table.ExpandTableColumn(
         Table.NestedJoin(OrdersTyped, {"customer_id"}, CustomersTyped, {"customer_id"}, "customer", JoinKind.LeftOuter),
         "customer", {"customer_unique_id", "customer_state"}, {"customer_unique_id", "customer_state"}),
-    OrdersWithDeliveryVariance = Table.AddColumn(OrdersWithCustomer, "delivery_variance_days", each
+    OrdersWithPurchaseDate = Table.AddColumn(OrdersWithCustomer, "order_purchase_date", each Date.From([order_purchase_timestamp]), type date),
+    OrdersWithDeliveryVariance = Table.AddColumn(OrdersWithPurchaseDate, "delivery_variance_days", each
         if [order_delivered_customer_date] = null or [order_estimated_delivery_date] = null then null
         else Duration.TotalDays([order_delivered_customer_date] - [order_estimated_delivery_date]), type number),
 

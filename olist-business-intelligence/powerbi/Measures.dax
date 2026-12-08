@@ -1,3 +1,15 @@
+-- Date table (mark this table as the model date table in Power BI).
+DimDate =
+CALENDAR (
+    MINX ( ALL ( DimOrder ), DimOrder[order_purchase_date] ),
+    MAXX ( ALL ( DimOrder ), DimOrder[order_purchase_date] )
+)
+
+-- Calculated columns on DimDate.
+Year = YEAR ( DimDate[Date] )
+Month Number = MONTH ( DimDate[Date] )
+Month = FORMAT ( DimDate[Date], "YYYY-MM" )
+
 -- Measures for the table/column names in MODEL.md. Values are BRL unless stated.
 
 Merchandise GMV BRL =

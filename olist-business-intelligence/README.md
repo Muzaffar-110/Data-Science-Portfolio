@@ -15,7 +15,7 @@ Open the [offline dashboard](Dashboard.html) in any modern browser. It contains 
 - **2,997 of 96,096 observed customers** made more than one recorded order. The short observation window and identity resolution limit retention claims.
 - `health_beauty` led categories by merchandise GMV at **R$1.26 million**. `watches_gifts` followed at **R$1.21 million**.
 
-See [verified findings](docs/FINDINGS.md), [data model and grain](docs/DATA_MODEL.md), [method and limitations](docs/METHOD.md), and [study notes](docs/STUDY_GUIDE.md).
+See [verified findings](docs/FINDINGS.md), [data model and grain](powerbi/MODEL.md), [method and limitations](docs/METHOD.md), and [study notes](docs/STUDY_GUIDE.md).
 
 ## Reproduce on Windows with 8 GB RAM
 
@@ -28,6 +28,8 @@ Requirements: Node.js 20+ (the analysis uses only Node built-ins), Power BI Desk
    ```powershell
    node src/analyze_olist.mjs data/raw data/aggregate
    node src/build_dashboard.mjs
+   node src/validate_outputs.mjs
+   node src/test_dashboard.mjs
    ```
 
 4. Open `Dashboard.html` locally. The generated aggregate tables are in `data/aggregate/`.
@@ -42,6 +44,8 @@ The public repository includes only aggregate outputs, never the source CSVs. De
 | `Dashboard.html` | Four-page offline dashboard |
 | `src/analyze_olist.mjs` | CSV parsing, joins, integrity checks, metrics and aggregate exports |
 | `src/build_dashboard.mjs` | Embeds current aggregate JSON in the offline dashboard |
+| `src/validate_outputs.mjs` | Reconciles dataset grains, joins and aggregate totals |
+| `src/test_dashboard.mjs` | Checks the four dashboard pages and tab navigation |
 | `data/aggregate/` | Aggregate JSON/CSV only; no customer-level rows |
 | `powerbi/PowerQuery.m` | Power Query import and safe pre-aggregation recipes |
 | `powerbi/Measures.dax` | DAX measures for the described semantic model |
