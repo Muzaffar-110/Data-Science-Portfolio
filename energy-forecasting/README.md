@@ -1,52 +1,58 @@
 # Electricity Price Forecasting
 
-This project compares day-ahead electricity price forecasts on a historical German benchmark in 2017 and a later Germany–Luxembourg evaluation in 2022. It reports forecast accuracy, performance by price regime and the contribution of archived fundamental forecasts.
+Can a fitted model beat yesterday’s electricity price across both ordinary and extreme hours? This study compares day-ahead forecasts on two datasets: the fixed-CET German benchmark in 2017 and a later Germany–Luxembourg price series in 2022. Each evaluation covers 8,760 hours.
 
-The dashboard combines the 2017 diagnostics and 2022 results in one offline page.
+## Model comparison
 
-[Download the dashboard](Dashboard.html) and open the HTML file in a browser.
+In 2022, LEAR-style Lasso reduced mean absolute error (MAE) by **29.4%** relative to daily persistence. Wide Ridge was close behind. Both fitted models used past prices and calendar features.
 
-## Main results
+![2022 mean absolute forecast error for four forecasts](charts/model_comparison.png)
 
-| Evaluation | Best overall result in the comparison | Baseline | Scope |
-|---|---:|---:|---|
-| 2017 German benchmark | Conditional LEAR-style Lasso: **4.679 EUR/MWh MAE** | Compact Ridge with prices: **7.446 EUR/MWh MAE** | 8,760 hours; archived load and renewable forecasts have unverified publication times |
-| 2022 Germany–Luxembourg | LEAR-style Lasso: **41.08 EUR/MWh MAE** | Daily persistence: **58.23 EUR/MWh MAE** | 8,760 hours; price-only model inputs |
+| 2022 forecast | MAE (EUR/MWh) | RMSE (EUR/MWh) |
+|---|---:|---:|
+| Previous day | 58.23 | 82.66 |
+| Previous week | 87.08 | 115.08 |
+| Wide Ridge | 41.94 | 58.61 |
+| LEAR-style Lasso | 41.08 | 57.51 |
 
-In 2022, daily persistence had lower MAE than either fitted model on the 69 negative-price hours. In 2017, wide Ridge had lower negative-price and spike-hour MAE than conditional LEAR-style Lasso. Overall averages therefore do not describe every market condition.
+## What the annual average misses
 
-See [research findings](docs/findings.md) for feature ablations, hourly and monthly error profiles, extreme-price results and interval coverage. The [2017 comparison](models/v1_1a/REPORT.md) includes all ten fixed experiments and recorded compute costs.
+On the **69 negative-price hours**, yesterday’s price had the lowest MAE at **51.86 EUR/MWh**, ahead of Lasso (55.27) and Ridge (56.79). Lasso performed best on the 2,486 spike hours.
 
-## Dashboard
+![Forecast errors across all hours, negative prices and spikes](charts/error_by_regime.png)
 
-The single offline dashboard combines:
+Wide Ridge’s nominal 90% intervals covered about 90% of prices over the full year. Coverage on negative-price hours fell to **73.9%** with pooled calibration and **78.3%** with calibration by delivery hour. Historical coverage does not guarantee future coverage.
 
-- 2017 model errors by delivery hour, month and price regime.
-- Compact Ridge feature ablation and matched model-family comparisons.
-- 2022 comparisons against daily and weekly persistence.
-- Pooled and delivery-hour-specific 90% interval coverage, width and score.
+![Empirical coverage against the 90 percent target](charts/interval_coverage.png)
 
-It uses aggregate published results and has no external runtime dependencies. The public repository does not include delivery-hour forecast ledgers or market source data.
+**Actual versus predicted prices.** The [plotting script](src/plot_results.py) can draw the accepted wide Ridge forecast, observed prices and pooled interval for 3–9 January 2022. The window is the first complete Monday–Sunday of the evaluation year, selected independently of accuracy. The observed-price trace stays local because redistribution rights for the secondary wholesale-price export could not be confirmed.
 
-## Methods and limits
+## What helped in 2017?
 
-The 2017 replay compares compact and wide Ridge, LEAR-style Lasso and LightGBM, with prices-only and archived-fundamental feature tracks. The 2022 evaluation carries the fixed price-only specifications to a later bidding zone and adds persistence and empirical intervals calibrated on 2021 errors.
+Adding archived renewable forecasts to compact Ridge reduced MAE from **7.446 to 6.035 EUR/MWh**. Adding load forecasts alone reduced it to **7.420**. Using both gave **5.535**. These comparisons are conditional on access to the archived inputs. Their publication times are unverified.
 
-The 2017 German benchmark is retrospective. The archived fundamentals do not have verified publication times or a fully verified matching geographic footprint. The 2022 evaluation uses a secondary SMARD-derived export without row-level imputation flags or publication vintages. These results are not a prospective test. No trading strategy, execution costs or profitability were evaluated.
+![Compact Ridge with four input sets](charts/feature_ablation.png)
 
-- [Methodology and information boundaries](docs/methodology.md)
-- [Validation and test scope](docs/validation.md)
-- [Setup and reproduction](docs/setup.md)
+Conditional LEAR-style Lasso had the lowest annual MAE across the ten 2017 specifications (**4.679**). January had its highest monthly error, and 13:00 fixed CET had its highest average error by delivery hour. A single year cannot establish recurring seasonality.
 
-## Project layout
+![Monthly and hourly errors of conditional Lasso](charts/error_by_month_and_hour.png)
 
-```text
-baseline/             Original V1 forecasting implementation
-models/v1_1a/         Accepted V1.1A methods and aggregate evidence
-results/2022/         2022 evaluation summary
-src/                  Dashboard builder and reproducibility scripts
-tests/                Public checks and browser verification
-docs/                 Findings, methodology, validation and setup
+## Research process
+
+```mermaid
+flowchart LR
+    A[Historical market data] --> B[Prepare delivery dates and hours]
+    B --> C[Build lagged and calendar features]
+    C --> D[Train on preceding days]
+    D --> E[Evaluate forecasts chronologically]
+    E --> F[Analyze errors and interval coverage]
+    F --> G[Report findings and limitations]
 ```
 
-See [setup](docs/setup.md) for the Python and Node.js requirements and instructions for obtaining each dataset. Raw data is not redistributed. Historical accuracy does not imply profitability, current market performance or verified operational availability.
+The 2017 comparison includes compact and wide Ridge, LEAR-style Lasso and LightGBM. The 2022 replay refitted fixed price-only specifications on rolling two-year windows. The bidding zones and input sets differ between years. Neither evaluation measures trading returns or live forecast availability.
+
+[Detailed findings](docs/findings.md) · [Methodology](docs/methodology.md) · [Model settings and compute costs](models/v1_1a/REPORT.md) · [Validation](docs/validation.md)
+
+## Reproduce
+
+Run `python -m pip install matplotlib==3.11.2` and `python src/plot_results.py` from this directory to regenerate the five public charts. The [setup guide](docs/setup.md) describes data acquisition, the Node.js V1 baseline and the Python research environment (NumPy, pandas, scikit-learn and LightGBM).

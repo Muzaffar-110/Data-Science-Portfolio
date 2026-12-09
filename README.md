@@ -9,13 +9,9 @@ I build reproducible analytical projects that turn historical data into clear, t
 
 ### [Electricity Price Forecasting](energy-forecasting/)
 
-A historical study comparing day-ahead electricity price forecasts on the German 2017 benchmark and the Germany–Luxembourg market in 2022.
+Day-ahead electricity price forecasts for the German 2017 benchmark and the Germany–Luxembourg market in 2022. LEAR-style Lasso reduced 2022 MAE by 29.4% versus daily persistence, although daily persistence performed better during negative prices. The analysis uses Python, scikit-learn, LightGBM and Matplotlib.
 
-- In 2022, LEAR-style Lasso recorded **41.08 EUR/MWh MAE**, compared with **58.23 EUR/MWh** for daily persistence across 8,760 hours.
-- In 2017, conditional LEAR-style Lasso recorded **4.679 EUR/MWh MAE**. The archived load and renewable inputs have unverified publication times.
-- These results measure historical forecast accuracy. They do not establish trading profitability or live operational performance.
-
-**Explore the project:** [Project overview](energy-forecasting/README.md) · [Research findings](energy-forecasting/docs/findings.md) · [Interactive dashboard](energy-forecasting/Dashboard.html) · [Reproduction instructions](energy-forecasting/docs/setup.md)
+[Research findings and charts](energy-forecasting/README.md) · [Methods](energy-forecasting/docs/methodology.md) · [Reproduction](energy-forecasting/docs/setup.md)
 
 ### [Olist Commercial & Operational Intelligence](olist-business-intelligence/)
 

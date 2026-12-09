@@ -2,18 +2,19 @@
 
 ## Requirements
 
-- Node.js 24 for the V1 baseline checks, dashboard builder and optional browser test.
+- Node.js 24 for the V1 baseline.
 - Python 3.12 with the pinned packages in `models/v1_1a/requirements.txt` for model analysis.
-- Playwright for Node and Chrome only for the interactive browser test and screenshot capture.
+- Matplotlib 3.11.2 and NumPy for the public charts.
 
-From the project directory, rebuild the offline dashboard and run the V1 baseline tests:
+From the project directory:
 
 ```sh
-node src/build_dashboard.mjs
+python -m pip install matplotlib==3.11.2
+python src/plot_results.py
 node --test baseline/test.js
 ```
 
-The public V1 test run checks seven data-independent behaviors and skips two checks that require the separate packaged model and prediction ledger, which are not published.
+For the local price trace, install pandas and add `--ridge-ledger models/v1_1a/external_2022/ridge_wide.csv` to the plotting command. The script checks the ledger against the accepted SHA-256 before drawing it. Keep this chart local.
 
 ## Public-checkout checks
 
@@ -22,15 +23,6 @@ The public repository includes aggregate results and source code. It omits raw m
 ```sh
 python -m unittest discover -s tests -v
 ```
-
-For real browser interaction checks and fresh screenshots, install Playwright for Node with Chrome available, then run:
-
-```sh
-npm install --no-save --package-lock=false playwright
-node tests/test_browser.cjs
-```
-
-This test checks navigation, model and time-period filters, 2022 comparisons, interval summaries and browser errors. It writes captures to `screenshots/`.
 
 The synthetic chronological and leakage checks use the pinned model dependencies. Run them from `models/v1_1a/`:
 
@@ -51,7 +43,6 @@ Use a disposable checkout for this replay. The original scripts regenerate the l
 python models/v1_1a/fetch_external.py later-source.csv
 python models/v1_1a/external.py later-source.csv
 python src/release_analysis.py later-source.csv
-node src/build_dashboard.mjs
 python -m unittest -v tests.test_release.Release.test_regenerated_2022_metrics
 ```
 

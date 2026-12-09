@@ -31,4 +31,4 @@ results/2022/calibration.csv
 results/rebuilt/
 
 baseline/results/
-screenshots/
+charts/actual_vs_predicted.png

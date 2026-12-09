@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 from benchmark import ROOT, digest, metrics
 
-PROJECT = ROOT.parent.parent
 
 class PortfolioAudit(unittest.TestCase):
     def test_temporal_ledgers(self):
@@ -42,17 +41,10 @@ class PortfolioAudit(unittest.TestCase):
                     self.assertEqual(valid.sum(),len(table)-168)
                     np.testing.assert_allclose(table.forecast[valid],expected_values[valid])
 
-    def test_dashboard_reconciles(self):
+    def test_aggregate_errors_reconcile(self):
         table=pd.read_csv(ROOT/"diagnostics.csv")
         self.assertEqual(table.model.nunique(),10)
         for (model,_),group in table.groupby(["model","dimension"]):
             truth=json.loads((ROOT/"results"/(model+".json")).read_text())
             self.assertEqual(group.hours.sum(),8760)
             self.assertAlmostEqual(np.average(group.mae,weights=group.hours),truth["overall"]["mae"],delta=.00051)
-        html=(PROJECT/"Dashboard.html").read_text(encoding="utf8")
-        import re
-        match=re.search(r"const DATA = (.*?);const fmt=",html,re.S)
-        self.assertIsNotNone(match)
-        embedded=json.loads(match.group(1))
-        self.assertEqual(len(embedded["diagnostics"]),len(table))
-        self.assertEqual(len(embedded["models2017"]),10)

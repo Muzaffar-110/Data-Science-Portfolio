@@ -1,7 +1,6 @@
 {
   ".gitattributes": "f9cb954e794a5f9ddc5687c622815480a4ca504dcc15f0e2cb59ec531de2e92a",
   ".gitignore": "e6548ec5d2f364a1f14ecc6decc795deb24987bf07dd163c974ef82cde851180",
-  "acceptance.txt": "5badc349e487bfb8a54721971b1a4bc4d2d7fb9430e53a4623831e412718197f",
   "benchmark.py": "437fd2987064a28ac5eeb955ded386ecf7a4783fe6ebd357dbfff92073461381",
   "diagnostics.csv": "9f692ab13d33961efc5b160b94ccc94d151923c8a6698e44ad641762949a4867",
   "external.py": "fa86860b23f6bcc123ce352d7bc3a8d78caefe8f74febccd6c16bff3c53fa2b7",
@@ -28,6 +27,5 @@
   "temporal/ridge_wide-prices.json": "824dd44380f1db431c5434e8deb5ce153432d55472f20db317c376de08b484b8",
   "temporal_validation.py": "ca38e066592738c6157af2d319d0fb78f69f6a45e71fd62896981401504a64eb",
   "test_benchmark.py": "77668ed168dee93947091d931807df5a4e3e3f97d2499ea484a68e3269515854",
-  "test_origin.py": "f2a9c80bead00af81a5a94906ec1e94e9b85dadee6cbb62dd7d54f3b3f51d5cb",
-  "verification.txt": "b7fdb255e1197d405dbbb63acbaf9ad65972db7496aa38f33da1402286648eb5"
+  "test_origin.py": "f2a9c80bead00af81a5a94906ec1e94e9b85dadee6cbb62dd7d54f3b3f51d5cb"
 }
