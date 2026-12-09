@@ -30,8 +30,6 @@ def main():
         tables.append(table)
     data = pd.concat(tables)
     data.to_csv(ROOT/"diagnostics.csv",index=False)
-    template = (ROOT/"dashboard.template").read_text(encoding="utf8")
-    (ROOT/"Dashboard.html").write_text(template.replace("__DATA__",data.to_json(orient="records")),encoding="utf8")
 
 if __name__=="__main__":
     main()

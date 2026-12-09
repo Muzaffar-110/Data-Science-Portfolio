@@ -1,13 +1,22 @@
 import json
 import unittest
+from pathlib import Path
 import numpy as np
 import pandas as pd
 from benchmark import ROOT, digest, metrics
 
+PROJECT = ROOT.parent.parent
+
 class PortfolioAudit(unittest.TestCase):
     def test_temporal_ledgers(self):
-        for folder,expected,n in [("external_2022",{"weekly_naive","ridge_wide","lear"},8760),
-                                  ("temporal",{"ridge_wide-prices","ridge_wide-both","lear-prices","lear-both"},2040)]:
+        required = [ROOT / folder / f"{name}.csv" for folder, names in [
+            ("external_2022", ["weekly_naive", "ridge_wide", "lear"]),
+            ("temporal", ["ridge_wide-prices", "ridge_wide-both", "lear-prices", "lear-both"])
+        ] for name in names]
+        if not all(path.exists() for path in required):
+            self.skipTest("Requires regenerated and complete hourly experiment ledgers")
+        for folder, expected, n in [("external_2022", {"weekly_naive","ridge_wide","lear"},8760),
+                                    ("temporal", {"ridge_wide-prices","ridge_wide-both","lear-prices","lear-both"},2040)]:
             files=list((ROOT/folder).glob("*.csv"))
             self.assertEqual({p.stem for p in files},expected)
             common=None
@@ -28,10 +37,11 @@ class PortfolioAudit(unittest.TestCase):
                     local=pd.DatetimeIndex(table.iloc[:,0]).tz_localize("Etc/GMT-1").tz_convert("Europe/Berlin").tz_localize(None)
                     hourly=pd.DataFrame(dict(day=local.normalize(),hour=local.hour,actual=table.actual))
                     prior=hourly.pivot_table(index="day",columns="hour",values="actual").interpolate(axis=1).shift(7)
-                    expected=prior.to_numpy()[prior.index.get_indexer(hourly.day),hourly.hour]
-                    valid=np.isfinite(expected)
+                    expected_values=prior.to_numpy()[prior.index.get_indexer(hourly.day),hourly.hour]
+                    valid=np.isfinite(expected_values)
                     self.assertEqual(valid.sum(),len(table)-168)
-                    np.testing.assert_allclose(table.forecast[valid],expected[valid])
+                    np.testing.assert_allclose(table.forecast[valid],expected_values[valid])
+
     def test_dashboard_reconciles(self):
         table=pd.read_csv(ROOT/"diagnostics.csv")
         self.assertEqual(table.model.nunique(),10)
@@ -39,8 +49,10 @@ class PortfolioAudit(unittest.TestCase):
             truth=json.loads((ROOT/"results"/(model+".json")).read_text())
             self.assertEqual(group.hours.sum(),8760)
             self.assertAlmostEqual(np.average(group.mae,weights=group.hours),truth["overall"]["mae"],delta=.00051)
-        html=(ROOT/"Dashboard.html").read_text(encoding="utf8")
-        data=json.loads(html.split("const data=",1)[1].split(";for(",1)[0])
-        self.assertEqual(len(data),len(table))
-
-
+        html=(PROJECT/"Dashboard.html").read_text(encoding="utf8")
+        import re
+        match=re.search(r"const DATA = (.*?);const fmt=",html,re.S)
+        self.assertIsNotNone(match)
+        embedded=json.loads(match.group(1))
+        self.assertEqual(len(embedded["diagnostics"]),len(table))
+        self.assertEqual(len(embedded["models2017"]),10)

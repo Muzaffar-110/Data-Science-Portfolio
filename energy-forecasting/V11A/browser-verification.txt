@@ -1,1 +1,0 @@
-Passed: ten model options and three diagnostic breakdowns in headless Chrome.

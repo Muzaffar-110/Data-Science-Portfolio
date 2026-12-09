@@ -34,7 +34,7 @@ def main():
         "The compact Ridge ablation assigns little stand-alone incremental value to the archived load forecast (7.446 to 7.420), while renewables reduce MAE to 6.035. Adding load alongside renewables brings MAE to 5.535. These estimates describe predictive associations in a historical replay.",
         "", "Using complete prior price and fundamental curves lowers Ridge MAE to 4.749. The conditional Lasso achieves 4.679, yet its average negative-hour and spike-hour errors exceed wide Ridge. Model choice depends on which errors matter. No change to penalty or tree settings was made after seeing these results.",
         "", "The 2017 results are retrospective and the conditional track has uncertain forecast publication times. No direct comparison to a live trading desk, modern market product or executable strategy follows from these numbers.",
-        "", "The companion PORTFOLIO.md reports the later 2022 DE-LU price-only replay, including overall, negative-hour and spike-hour errors for the frozen model specifications. Conditional validation on aligned forecast vintages remains open."])
+        "", "The [research findings](../../docs/findings.md) include the 2022 DE-LU replay. Conditional validation on aligned forecast vintages remains open."])
     (ROOT/"REPORT.md").write_text("\n".join(out)+"\n",encoding="utf8")
 if __name__=="__main__":
     main()

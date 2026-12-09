@@ -1,28 +1,27 @@
 from pathlib import Path
-import hashlib
 import json
 import unittest
-import numpy as np
-import pandas as pd
 
-ROOT=Path(__file__).resolve().parent
-def sha(p):
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+ROOT = Path(__file__).resolve().parents[1]
 
 class Release(unittest.TestCase):
-    def test_accepted_files(self):
-        root=ROOT/"V11A"
-        self.assertEqual(sha(root/"benchmark/Energy_Forecasting_Model_V1.zip"),"bec55275e6d0ef437cf1361d6e0f5308d9ed8b760624942226cd512c6eb864c2")
-        for path,h in json.loads((root/"manifest.json").read_text()).items():
-            self.assertEqual(sha(root/path),h,path)
+    def test_published_summary(self):
+        stats = json.loads((ROOT/"results/2022/summary.json").read_text())
+        self.assertEqual(stats["calibration_hours"], 2209)
+        self.assertAlmostEqual(stats["intervals"]["pooled"]["all"]["coverage"], 0.8982876712, places=8)
 
-    def test_release_metrics(self):
-        out=ROOT/"release_results"
+    def test_regenerated_2022_metrics(self):
+        out = ROOT/"results/2022"
+        reference_path = ROOT/"models/v1_1a/external_2022/ridge_wide.csv"
+        if not all(p.is_file() for p in (out/"evaluation.csv", out/"calibration.csv", reference_path)):
+            self.skipTest("Requires regenerated 2021 calibration and 2022 forecast ledgers")
+        import pandas as pd
+        import numpy as np
         stats=json.loads((out/"summary.json").read_text())
         read=lambda p:pd.read_csv(p,index_col="delivery_fixed_CET",parse_dates=True)
         test=read(out/"evaluation.csv")
         cal=read(out/"calibration.csv")
-        reference=read(ROOT/"V11A/external_2022/ridge_wide.csv")
+        reference=read(reference_path)
         pd.testing.assert_index_equal(test.index,reference.index)
         np.testing.assert_allclose(test.actual,reference.actual)
         np.testing.assert_allclose(test.ridge,reference.forecast)

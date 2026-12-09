@@ -1,0 +1,34 @@
+# Local market inputs
+DE.csv
+later-source.csv
+*.csv.gz
+*.zip
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies, environments and generated caches
+node_modules/
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.coverage
+*.tmp
+*.log
+
+# Complete local benchmark bundle and delivery-hour ledgers
+models/v1_1a/benchmark/
+models/v1_1a/results/*.csv
+models/v1_1a/external_2022/*.csv
+models/v1_1a/temporal/*.csv
+results/2022/evaluation.csv
+results/2022/calibration.csv
+results/rebuilt/
+
+baseline/results/
+screenshots/

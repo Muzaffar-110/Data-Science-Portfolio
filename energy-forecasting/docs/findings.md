@@ -13,7 +13,7 @@ All forecasts cover the same 8,760 physical hours. LEAR-style reduced MAE by 29.
 
 ## Fundamentals and seasonality
 
-In the 2017 compact Ridge ablation, prices alone scored 7.446 MAE. Adding only the Amprion demand forecast gave 7.420, adding only forecast wind plus solar gave 6.035, and adding both gave 5.535. Demand improved MAE by 0.500 alongside renewables versus 0.026 alone. This measures incremental predictive information within this feature set. The data do not establish a causal price effect of renewable generation or demand. Realized generation was excluded.
+In 2017, daily and weekly persistence recorded MAEs of 9.89 and 11.44 EUR/MWh. In the compact Ridge ablation, prices alone scored 7.446 MAE. Adding only the Amprion demand forecast gave 7.420, adding only forecast wind plus solar gave 6.035, and adding both gave 5.535. Demand improved MAE by 0.500 alongside renewables versus 0.026 alone. This measures incremental predictive information within this feature set. The data do not establish a causal price effect of renewable generation or demand. Realized generation was excluded.
 
 With the same wide features and both archived fundamentals, Ridge scored 4.749, LEAR-style 4.679 and LightGBM 5.060. LEAR-style minus Ridge was −0.069 [−0.303, +0.107]. On 145 negative hours, Ridge scored 23.61 against LEAR-style's 25.01. On 240 spikes above 72.83, Ridge scored 17.09 against 19.84. LEAR-style overpredicted negative prices by 23.05 on average and underpredicted spikes by 19.63. LightGBM took the longest and did not lead this comparison.
 
@@ -28,10 +28,10 @@ Symmetric intervals around the accepted 2022 wide Ridge forecasts used 2,209 out
 | Pooled | 89.83% | 188.04 | 270.52 | 73.91% | 86.65% |
 | By delivery hour | 89.70% | 184.08 | 255.90 | 78.26% | 88.13% |
 
-Interval score equals width plus 20 times the distance outside the interval, zero penalty inside. Lower is better. Hour-specific widths reduced the average score and covered more extremes, although both methods missed the nominal level in both tails. These are empirical coverage measurements under serial dependence and distribution shift. They provide no coverage guarantee. Both methods and all subgroup scores are retained in release_results/summary.json.
+Interval score equals width plus 20 times the distance outside the interval, zero penalty inside. Lower is better. Hour-specific widths reduced the average score and covered more extremes, although both methods missed the nominal level in both tails. These are empirical coverage measurements under serial dependence and distribution shift. They provide no coverage guarantee. Both methods and all subgroup scores are retained in the [2022 summary](../results/2022/summary.json).
 
 ## Market interpretation and compute
 
 The 2017 price series follows the historical German benchmark and its fixed 24-slot grid. The Amprion control-area load forecast covers only part of Germany. The wind-plus-solar series has no verified matching footprint in the recovered inputs. Subtracting these two series would not establish national residual demand. The historical price zone also differs from post-split DE-LU. Forecast issue timestamps and revisions were unavailable. The conditional results assume the archived values were available at forecast origin. Fuel prices, carbon, outages, congestion and cross-border flows could explain some misses but were not tested.
 
-The ten 2017 experiments used 4.2–558.3 seconds each and 150.7–171.3 MiB peak working set. The final baseline and calibration stage used 2.00 seconds and 150.94 MiB, excluding interpreter startup and installation. No GPU or paid service was needed. Timings for the previously accepted external and autumn refits were not recorded separately. Full settings and per-model costs appear in V11A/REPORT.md.
+The ten 2017 experiments used 4.2–558.3 seconds each and 150.7–171.3 MiB peak working set. The final baseline and calibration stage used 2.00 seconds and 150.94 MiB, excluding interpreter startup and installation. No GPU or paid service was needed. Timings for the previously accepted external and autumn refits were not recorded separately. Full settings and per-model costs appear in the [2017 comparison](../models/v1_1a/REPORT.md).

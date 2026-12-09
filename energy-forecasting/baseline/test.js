@@ -41,12 +41,12 @@ test('parser rejects missing values and duplicate timestamps',()=>{
     }
   }finally{fs.unlinkSync(file);fs.rmdirSync(dir);}
 });
-test('packaged forecast returns 24 finite intervals after training history',()=>{
+test('packaged forecast returns 24 finite intervals after training history', { skip: !fs.existsSync(path.join(__dirname,'results','model.json')) },()=>{
   const output=nextDay(path.join(__dirname,'results','model.json'));
   assert.equal(output.delivery_date,'2018-01-01');assert.equal(output.rows.length,24);
   assert.ok(output.rows.every(r=>Number.isFinite(r.price_only)&&r.lower90<=r.price_only&&r.price_only<=r.upper90));
 });
-test('independently recompute holdout MAE from every unique prediction',()=>{
+test('independently recompute holdout MAE from every unique prediction', { skip: !fs.existsSync(path.join(__dirname,'results','predictions.csv')) || !fs.existsSync(path.join(__dirname,'results','metrics.json')) },()=>{
   const root=path.join(__dirname,'results');
   const lines=fs.readFileSync(path.join(root,'predictions.csv'),'utf8').trim().split(/\r?\n/).slice(1);
   const metrics=JSON.parse(fs.readFileSync(path.join(root,'metrics.json')));

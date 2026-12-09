@@ -31,4 +31,4 @@ Using complete prior price and fundamental curves lowers Ridge MAE to 4.749. The
 
 The 2017 results are retrospective and the conditional track has uncertain forecast publication times. No direct comparison to a live trading desk, modern market product or executable strategy follows from these numbers.
 
-The companion PORTFOLIO.md reports the later 2022 DE-LU price-only replay, including overall, negative-hour and spike-hour errors for the frozen model specifications. Conditional validation on aligned forecast vintages remains open.
+The [research findings](../../docs/findings.md) include the 2022 DE-LU replay. Conditional validation on aligned forecast vintages remains open.

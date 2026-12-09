@@ -12,8 +12,9 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
-ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "V11A"))
+ROOT = Path(__file__).resolve().parents[1]
+MODEL = ROOT / "models" / "v1_1a"
+sys.path.insert(0, str(MODEL))
 from benchmark import design, digest, metrics, peak_mb
 from external import prices
 
@@ -23,7 +24,7 @@ def radius(errors):
 
 def main(source):
     started = time.perf_counter()
-    out = ROOT / "release_results"
+    out = ROOT / "results" / "2022"
     out.mkdir(exist_ok=True)
     series, fingerprint = prices(source)
     local = series.index.tz_localize(timezone(timedelta(hours=1))).tz_convert("Europe/Berlin")
@@ -47,7 +48,7 @@ def main(source):
     pooled=radius(cal.error)
     hourly=cal.groupby("hour").error.apply(radius)
     test=frame.loc["2022"].copy()
-    ridge=pd.read_csv(ROOT/"V11A/external_2022/ridge_wide.csv",index_col=0,parse_dates=True)
+    ridge=pd.read_csv(MODEL/"external_2022/ridge_wide.csv",index_col=0,parse_dates=True)
     assert ridge.index.equals(test.index)
     np.testing.assert_array_equal(test.actual,ridge.actual)
     test["ridge"]=ridge.forecast

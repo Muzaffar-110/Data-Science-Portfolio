@@ -7,16 +7,15 @@ I build reproducible analytical projects that turn historical data into clear, t
 
 ## Featured projects
 
-### [Energy Market Intelligence & Quantitative Forecasting](energy-forecasting/)
+### [Electricity Price Forecasting](energy-forecasting/)
 
-A CPU-only study of hourly day-ahead electricity prices. It compares statistical and machine-learning forecasts with daily and weekly persistence, using chronological evaluation and documented information boundaries.
+A historical study comparing day-ahead electricity price forecasts on the German 2017 benchmark and the Germany–Luxembourg market in 2022.
 
-- **2022 Germany–Luxembourg evaluation:** LEAR-style Lasso achieved a mean absolute error (MAE) of **41.08 EUR/MWh**, compared with **58.23 EUR/MWh** for the previous-day forecast, across 8,760 delivery hours.
-- **Tail behavior:** The previous-day forecast had the lowest MAE on the 69 negative-price hours, showing that the annual ranking does not describe every market condition.
-- **2017 German benchmark:** With archived fundamentals, LEAR-style Lasso recorded 4.679 EUR/MWh MAE and wide Ridge recorded 4.749 EUR/MWh. Their difference was within the reported uncertainty interval; Ridge performed better on negative-price and spike-hour subsets.
-- The reported results are historical forecast-accuracy measurements. They do not establish trading profitability or live operational performance.
+- In 2022, LEAR-style Lasso recorded **41.08 EUR/MWh MAE**, compared with **58.23 EUR/MWh** for daily persistence across 8,760 hours.
+- In 2017, conditional LEAR-style Lasso recorded **4.679 EUR/MWh MAE**. The archived load and renewable inputs have unverified publication times.
+- These results measure historical forecast accuracy. They do not establish trading profitability or live operational performance.
 
-**Explore the project:** [Project overview](energy-forecasting/README.md) · [Research findings](energy-forecasting/RESEARCH.md) · [Portfolio summary](energy-forecasting/SUMMARY.md) · [Evaluation audit](energy-forecasting/AUDIT.md) · [Reproduction guide](energy-forecasting/REPRODUCE.md) · [Open the offline dashboard](energy-forecasting/Dashboard.html)
+**Explore the project:** [Project overview](energy-forecasting/README.md) · [Research findings](energy-forecasting/docs/findings.md) · [Interactive dashboard](energy-forecasting/Dashboard.html) · [Reproduction instructions](energy-forecasting/docs/setup.md)
 
 ### [Olist Commercial & Operational Intelligence](olist-business-intelligence/)
 
