@@ -20,15 +20,15 @@ A CPU-only study of hourly day-ahead electricity prices. It compares statistical
 
 ### [Olist Commercial & Operational Intelligence](olist-business-intelligence/)
 
-A reproducible analysis of 99,441 Brazilian marketplace orders using Power BI modeling assets, SQL reconciliation, customer RFM, seller/category performance and delivery-review analysis.
+A reproducible analysis of 99,441 Brazilian marketplace orders using a five-page native Power BI report, SQL reconciliation, customer RFM, seller/category performance and delivery-review analysis.
 
 - Item-price merchandise GMV totals **R$13.59 million** across all statuses; delivered-order GMV is **R$13.22 million**.
 - **8.1%** of delivered orders with delivery dates arrived after the estimate.
 - Late deliveries averaged **2.57/5** in reviews versus **4.29/5** for on-time or early deliveries; this is descriptive association, not a causal result.
-- Includes a four-page offline dashboard, study guide and reproducible scripts. Raw source data is excluded under its noncommercial share-alike license.
-- No profitability claim is made because cost and margin data are not available. The [editable five-page Power BI report](olist-business-intelligence/powerbi/native/) opened and refreshed in Desktop. The four-page HTML dashboard is also available.
+- The public project includes the editable PBIP/PBIR/TMDL report, five Desktop screenshots, permitted aggregate data, source acquisition instructions, license/attribution, and independent validation. Raw source data is excluded under its noncommercial share-alike license.
+- No profitability claim is made because cost and margin data are not available.
 
-**Explore the project:** [Project overview](olist-business-intelligence/README.md) · [Verified findings](olist-business-intelligence/docs/FINDINGS.md) · [Data model](olist-business-intelligence/powerbi/MODEL.md) · [Offline dashboard](olist-business-intelligence/Dashboard.html) · [Study guide](olist-business-intelligence/docs/STUDY_GUIDE.md)
+**Explore the project:** [Project overview](olist-business-intelligence/README.md) · [Verified findings](olist-business-intelligence/docs/FINDINGS.md) · [Native Power BI report and screenshots](olist-business-intelligence/powerbi/native/README.md) · [Reproduction and SQL checks](olist-business-intelligence/README.md#reproduce-the-analysis-and-refresh-power-bi)
 
 ## Technical skills demonstrated
 

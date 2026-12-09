@@ -1,59 +1,63 @@
 # Olist Commercial & Operational Intelligence
 
-An end-to-end, CPU-only business intelligence study of the **Brazilian E-Commerce Public Dataset by Olist**. This project rebuilds the analysis from the public CSV tables and supplies a four-view offline dashboard, reproducible aggregate outputs, SQL reconciliation queries, Power Query guidance and DAX measures.
+A reproducible business intelligence study of the **Brazilian E-Commerce Public Dataset by Olist**. The project analyzes 99,441 marketplace orders and presents the results in an editable five-page Power BI report.
 
-> **Native Power BI report:** [Open the five-page project and Desktop screenshots](powerbi/native/README.md). Set the dataset folder and refresh locally. The original four-view offline dashboard remains available.
+> **Portfolio preview:** [Five Power BI Desktop screenshots](powerbi/native/screenshots/) · [Open the PBIP project](powerbi/native/README.md)
 
-## Preview and results
+## Report pages
 
-Open the [offline dashboard](Dashboard.html) in any modern browser. It contains Executive, Operations, Customer and Commercial pages and has no external runtime dependencies.
+| Page | Focus | Screenshot |
+| --- | --- | --- |
+| Executive Overview | Merchandise value, demand and geography | [View](powerbi/native/screenshots/01-executive.jpg) |
+| Operational Intelligence | Delivery timing, status and reviews | [View](powerbi/native/screenshots/02-operations.jpg) |
+| Customer Intelligence | Observed repeat orders and RFM | [View](powerbi/native/screenshots/03-customer.jpg) |
+| Commercial Performance | Category and seller performance | [View](powerbi/native/screenshots/04-commercial.jpg) |
+| Insights & Strategic Recommendations | Questions for operational and commercial follow-up | [View](powerbi/native/screenshots/05-decisions.jpg) |
+
+## Verified findings
 
 - **99,441 orders** and **112,650 item lines** are present in the source files.
-- Item-price merchandise GMV is **R$13.59 million** across all order statuses. Delivered-order merchandise GMV is **R$13.22 million**.
-- Among the **96,470 delivered orders with an actual delivery date**, **7,826 (8.1%)** arrived after the estimated date.
+- Item-price merchandise GMV is **R$13.59 million** across all statuses. Delivered-order merchandise GMV is **R$13.22 million**.
+- Among **96,470 delivered orders with an actual delivery date**, **7,826 (8.1%)** arrived after the estimated date.
 - Mean review score was **4.29/5** for delivered orders that arrived on time or early and **2.57/5** for delivered orders arriving late. This is descriptive association, not evidence of causality.
 - **2,997 of 96,096 observed customers** made more than one recorded order. The short observation window and identity resolution limit retention claims.
-- `health_beauty` led categories by merchandise GMV at **R$1.26 million**. `watches_gifts` followed at **R$1.21 million**.
+- health_beauty led categories by merchandise GMV at **R$1.26 million**; watches_gifts followed at **R$1.21 million**.
 
-See [verified findings](docs/FINDINGS.md), [data model and grain](powerbi/MODEL.md), [method and limitations](docs/METHOD.md), and [study notes](docs/STUDY_GUIDE.md).
+See [verified findings](docs/FINDINGS.md), [method and limitations](docs/METHOD.md), and the [source data inventory](docs/DATA_DICTIONARY.md).
 
-## Reproduce on Windows with 8 GB RAM
+## Reproduce the analysis and refresh Power BI
 
-Requirements: Node.js 20+ (the analysis uses only Node built-ins), Power BI Desktop is optional. No cloud service, paid tool or npm package is required.
+Requirements: Node.js 20+ for the dependency-free analysis. Power BI Desktop is required to open and refresh the native report. No cloud service or npm package is required.
 
 1. Download the original dataset from [Kaggle: Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce). Accept its **CC BY-NC-SA 4.0** terms and retain the attribution in [DATA_LICENSE.md](DATA_LICENSE.md).
 2. Extract the CSV files into `data/raw/`. Keep this folder local; it is ignored by Git.
-3. From this project folder, run:
+3. From this project folder, regenerate and check the published aggregate outputs:
 
    ```powershell
    node src/analyze_olist.mjs data/raw data/aggregate
-   node src/build_dashboard.mjs
    node src/validate_outputs.mjs
-   node src/test_dashboard.mjs
    ```
 
-4. Open `Dashboard.html` locally. The generated aggregate tables are in `data/aggregate/`.
-5. For SQL cross-checks, install DuckDB locally if desired and run the statements in `sql/validation.sql` after setting its `data/raw` paths. SQL is an independent reconciliation recipe; the published tested outputs were computed by the dependency-free Node analysis.
+4. For the native report, follow the [Power BI refresh instructions](powerbi/native/README.md). Set `DatasetPath` to the extracted source folder and refresh in Power BI Desktop.
+5. For independent SQL verification, install DuckDB locally and run the statements in [sql/validation.sql](sql/validation.sql). The SQLite source-data checks can be run with `python sql/check_native.py data/raw`.
 
-The public repository includes only aggregate outputs, never the source CSVs. Derived aggregates and findings retain the source dataset's noncommercial share-alike conditions. Review [DATA_LICENSE.md](DATA_LICENSE.md) before reuse.
+The public repository includes permitted aggregate outputs only; it does not include the original source CSVs. Derived aggregates and findings retain the source dataset's noncommercial share-alike conditions. Review [DATA_LICENSE.md](DATA_LICENSE.md) before reuse.
 
-## Files
+## Project files
 
 | Path | Contents |
 |---|---|
-| `Dashboard.html` | Four-page offline dashboard |
-| `src/analyze_olist.mjs` | CSV parsing, joins, integrity checks, metrics and aggregate exports |
-| `src/build_dashboard.mjs` | Embeds current aggregate JSON in the offline dashboard |
+| `data/aggregate/` | Aggregate JSON/CSV outputs; no customer-level rows |
+| `powerbi/native/` | Editable PBIP project, PBIR pages and visuals, TMDL semantic model, registered theme and five screenshots |
+| `src/analyze_olist.mjs` | Source parsing, joins, integrity checks, metrics and aggregate exports |
 | `src/validate_outputs.mjs` | Reconciles dataset grains, joins and aggregate totals |
-| `src/test_dashboard.mjs` | Checks the four dashboard pages and tab navigation |
-| `data/aggregate/` | Aggregate JSON/CSV only; no customer-level rows |
-| `powerbi/native/` | Editable PBIP, PBIR visuals, TMDL model, page palettes and Desktop screenshots |
-| `powerbi/PowerQuery.m` | Power Query import and safe pre-aggregation recipes |
-| `powerbi/Measures.dax` | DAX measures for the described semantic model |
-| `powerbi/MODEL.md` | Relationship diagram, grain, date roles and report page plan |
-| `sql/validation.sql` | DuckDB queries to independently check totals and joins |
-| `docs/` | Findings, methods, limitations, data grain and study notes |
+| `sql/validation.sql` | DuckDB queries for independent metric and join checks |
+| `sql/check_native.py` | SQLite checks against the original source tables |
+| `docs/FINDINGS.md` | Verified business and data-quality findings |
+| `docs/METHOD.md` | Calculation sequence and analytical limitations |
+| `docs/DATA_DICTIONARY.md` | Source tables, row counts, grains and joins |
 | `DATA_LICENSE.md` | Source, attribution and redistribution conditions |
+| `LICENSE` | Project code license |
 
 ## Metric definitions
 
