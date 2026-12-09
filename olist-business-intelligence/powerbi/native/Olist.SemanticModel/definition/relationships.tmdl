@@ -1,0 +1,54 @@
+relationship Rel0
+	fromColumn: Orders.customer_unique_id
+	toColumn: Customers.customer_unique_id
+
+relationship Rel1
+	fromColumn: Items.order_id
+	toColumn: Orders.order_id
+
+relationship Rel2
+	fromColumn: Reviews.order_id
+	toColumn: Orders.order_id
+
+relationship Rel3
+	fromColumn: Payments.order_id
+	toColumn: Orders.order_id
+
+relationship Rel4
+	fromColumn: Items.seller_id
+	toColumn: Sellers.seller_id
+
+relationship Rel5
+	fromColumn: Items.product_id
+	toColumn: Products.product_id
+
+relationship 6a633cc2-3f1c-4c15-b428-abafe000e86d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_purchase_date
+	toColumn: LocalDateTable_ca3496c0-06f5-49fd-b6b0-c5a1005ca6d9.Date
+
+relationship 6a51295d-001e-4d4b-a4ed-12dc8da9cf1c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_purchase_timestamp
+	toColumn: LocalDateTable_720215f4-3d9d-4f59-a093-62a77f59f7e0.Date
+
+relationship a99ba79c-dcae-4195-a6f5-516475ab5917
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_approved_at
+	toColumn: LocalDateTable_453f5619-4a82-4314-b15c-d4119050b5d9.Date
+
+relationship e0a164a7-8cb4-4ce1-94f9-6b0735db4207
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_delivered_carrier_date
+	toColumn: LocalDateTable_6c2f32bf-8478-4dc6-a854-601040e2813d.Date
+
+relationship 60f006cc-2844-400c-a741-29e1bb8f846e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_delivered_customer_date
+	toColumn: LocalDateTable_9b52186d-fd0f-49f9-86d7-26b722a0e7a4.Date
+
+relationship 7df789d3-8564-43d4-877e-2ff0eb25ea9f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Orders.order_estimated_delivery_date
+	toColumn: LocalDateTable_7c0f9ad3-ee46-4634-8564-37e3960ff79a.Date
+

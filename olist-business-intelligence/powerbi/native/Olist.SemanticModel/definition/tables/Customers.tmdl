@@ -1,0 +1,73 @@
+table Customers
+	lineageTag: 711d3c87-28e5-4ad4-87ba-511f01c47ccb
+
+	measure 'Customers observed' = COUNTROWS(Customers)
+		formatString: #,0
+		lineageTag: cdaa35a6-a130-476f-96a2-683b0c59067b
+
+	measure 'Repeat customers' = CALCULATE([Customers observed],Customers[frequency_band]="Repeat")
+		formatString: #,0
+		lineageTag: 36b8f686-901a-4b0c-8546-400d94c1ecdc
+
+	measure 'Repeat share' = DIVIDE([Repeat customers],[Customers observed])
+		formatString: 0.0%
+		lineageTag: 692ac7c3-1bfe-4523-93f8-be55bab5bb0d
+
+	measure 'Customer spend' = SUM(Customers[monetary])
+		formatString: "R$" #,0.00
+		lineageTag: 4fcb2f25-4d90-4ecc-a580-cfd3994ab4e8
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 38df042a-1d47-406a-9d9c-ee5246c52a0c
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column frequency
+		dataType: int64
+		lineageTag: fd2be081-54fc-499a-8590-8753307ddb82
+		summarizeBy: none
+		sourceColumn: frequency
+
+	column recency_days
+		dataType: int64
+		lineageTag: cefc9d43-f09e-4ee4-8c82-91189245ad0d
+		summarizeBy: none
+		sourceColumn: recency_days
+
+	column monetary
+		dataType: decimal
+		lineageTag: b2efdc89-afee-402e-a956-7ab54e1c6ddf
+		summarizeBy: none
+		sourceColumn: monetary
+
+	column frequency_band
+		dataType: string
+		lineageTag: ce2b91ea-b0c3-4a54-a3ab-deb977e3d14d
+		summarizeBy: none
+		sourceColumn: frequency_band
+
+	column recency_band
+		dataType: string
+		lineageTag: 87fa6dac-a692-420b-8a4c-6029807ca340
+		summarizeBy: none
+		sourceColumn: recency_band
+
+	column monetary_band
+		dataType: string
+		lineageTag: 076b4d3a-b29a-4285-9bc1-eae5a523d8b4
+		summarizeBy: none
+		sourceColumn: monetary_band
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				 o=OlistSource[DimOrder], i=Table.Group(OlistSource[FactOrderItems],{"order_id"},{{"value",each List.Sum([price]),Currency.Type}}),
+				 j=Table.ExpandTableColumn(Table.NestedJoin(o,{"order_id"},i,{"order_id"},"i",JoinKind.LeftOuter),"i",{"value"}),
+				 anchor=List.Max(o[order_purchase_timestamp]),
+				 g=Table.Group(j,{"customer_unique_id"},{{"frequency",each Table.RowCount(_),Int64.Type},{"recency_days",each Duration.Days(anchor-List.Max([order_purchase_timestamp])),Int64.Type},{"monetary",each List.Sum(List.Combine({{0},[value]})),Currency.Type}}),
+				 f=Table.AddColumn(g,"frequency_band",each if [frequency]>1 then "Repeat" else "One order"),
+				 r=Table.AddColumn(f,"recency_band",each if [recency_days]<=142 then "1 | 0-142 days" else if [recency_days]<=227 then "2 | 143-227 days" else if [recency_days]<=317 then "3 | 228-317 days" else if [recency_days]<=433 then "4 | 318-433 days" else "5 | 434+ days")
+				 in Table.AddColumn(r,"monetary_band",each if [monetary]<=39 then "M1" else if [monetary]<=69 then "M2" else if [monetary]<=109.9 then "M3" else if [monetary]<=179.9 then "M4" else "M5")
+

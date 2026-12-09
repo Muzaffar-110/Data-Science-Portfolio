@@ -2,7 +2,7 @@
 
 An end-to-end, CPU-only business intelligence study of the **Brazilian E-Commerce Public Dataset by Olist**. This project rebuilds the analysis from the public CSV tables and supplies a four-view offline dashboard, reproducible aggregate outputs, SQL reconciliation queries, Power Query guidance and DAX measures.
 
-> **Dashboard status:** `Dashboard.html` is an offline analytical dashboard generated from the verified aggregates. It is not a Power BI rendering. Power BI Desktop was unavailable in the build environment, so this release does not claim to include a validated PBIX or PBIP report. The folder `powerbi/` contains native Power Query and DAX source plus a model specification for rebuilding the semantic model in Power BI Desktop.
+> **Native Power BI report:** [Open the five-page project and Desktop screenshots](powerbi/native/README.md). Set the dataset folder and refresh locally. The original four-view offline dashboard remains available.
 
 ## Preview and results
 
@@ -47,6 +47,7 @@ The public repository includes only aggregate outputs, never the source CSVs. De
 | `src/validate_outputs.mjs` | Reconciles dataset grains, joins and aggregate totals |
 | `src/test_dashboard.mjs` | Checks the four dashboard pages and tab navigation |
 | `data/aggregate/` | Aggregate JSON/CSV only; no customer-level rows |
+| `powerbi/native/` | Editable PBIP, PBIR visuals, TMDL model, page palettes and Desktop screenshots |
 | `powerbi/PowerQuery.m` | Power Query import and safe pre-aggregation recipes |
 | `powerbi/Measures.dax` | DAX measures for the described semantic model |
 | `powerbi/MODEL.md` | Relationship diagram, grain, date roles and report page plan |

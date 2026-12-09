@@ -1,0 +1,91 @@
+table Products
+	lineageTag: b76ba876-8615-45d9-9830-2fdb07fa5db5
+
+	column product_id
+		dataType: string
+		lineageTag: f26f98c0-992b-407d-900c-9cae2c92ddea
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column category
+		dataType: string
+		lineageTag: 04561aee-6975-4d59-901f-e947112aba9f
+		summarizeBy: none
+		sourceColumn: category
+
+	column product_category_name
+		dataType: string
+		lineageTag: 9906b752-436d-44a2-be6c-14f2cdd94274
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name_lenght
+		dataType: string
+		lineageTag: c923bc20-8a0c-4163-9864-7ffc98abe340
+		summarizeBy: none
+		sourceColumn: product_name_lenght
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_description_lenght
+		dataType: string
+		lineageTag: 33c6a4c6-dd6a-4162-a7ba-67846375cd11
+		summarizeBy: none
+		sourceColumn: product_description_lenght
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_photos_qty
+		dataType: string
+		lineageTag: b83970ef-d2a7-4f0b-9b90-46d5c588a380
+		summarizeBy: none
+		sourceColumn: product_photos_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_weight_g
+		dataType: string
+		lineageTag: 39f00661-c062-446f-8508-faaeba2a5c71
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_length_cm
+		dataType: string
+		lineageTag: 2a8d43e6-ca25-4887-b0d0-29e511b00760
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_height_cm
+		dataType: string
+		lineageTag: e99342cd-c227-4faa-bb60-b79c9f57484e
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_width_cm
+		dataType: string
+		lineageTag: a5b0305a-8b50-4330-9c59-e784f61bba6e
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name_english
+		dataType: string
+		lineageTag: c0cd8850-bc98-4ff5-8036-628b1900c543
+		summarizeBy: none
+		sourceColumn: product_category_name_english
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = m
+		mode: import
+		source = Table.AddColumn(OlistSource[DimProduct],"category",each if [product_category_name_english]<>null then [product_category_name_english] else if [product_category_name]="" then "(unknown)" else [product_category_name],type text)
+

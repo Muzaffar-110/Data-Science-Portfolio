@@ -1,0 +1,71 @@
+table Items
+	lineageTag: 05afcc12-b48a-45d5-9f4a-6a60fbdba65a
+
+	measure 'Merchandise GMV' = SUM(Items[price])
+		formatString: "R$" #,0.00
+		lineageTag: 5759d5cd-3b34-4b7a-87a4-2de437ef6b9a
+
+	measure Freight = SUM(Items[freight_value])
+		formatString: "R$" #,0.00
+		lineageTag: b3093643-5524-4ea0-9cd6-053a13300faf
+
+	measure 'Item orders' = DISTINCTCOUNT(Items[order_id])
+		formatString: #,0
+		lineageTag: e1f42bab-a9ea-4c3f-b4d6-24ccfda8b163
+
+	measure 'Active sellers' = DISTINCTCOUNT(Items[seller_id])
+		formatString: #,0
+		lineageTag: 06b621dc-6c08-4fce-a98d-85a327f577de
+
+	measure 'Freight burden' = DIVIDE([Freight],[Merchandise GMV])
+		formatString: 0.0%
+		lineageTag: 47054167-57d5-4cb5-882f-5247961a80cb
+
+	column order_id
+		dataType: string
+		lineageTag: 13de61d3-2923-4076-b76a-6b2b968b88c7
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column order_item_id
+		dataType: int64
+		lineageTag: c5a239cb-e91f-41ba-af5e-3c79eca4e287
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column product_id
+		dataType: string
+		lineageTag: 4638ad25-e3e2-41f7-9870-bd0c798abd9a
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column seller_id
+		dataType: string
+		lineageTag: f433d9e3-b4d9-45bc-8341-f2f1f843f164
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column price
+		dataType: decimal
+		lineageTag: 5af78232-b085-4f0e-9865-d267d1e1c997
+		summarizeBy: none
+		sourceColumn: price
+
+	column freight_value
+		dataType: decimal
+		lineageTag: 739471dc-c584-4501-9f71-d5d8ea9d6e7c
+		summarizeBy: none
+		sourceColumn: freight_value
+
+	column shipping_limit_date
+		dataType: string
+		lineageTag: f142fa53-23bd-4b55-ba78-f87d68520ff3
+		summarizeBy: none
+		sourceColumn: shipping_limit_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Items = m
+		mode: import
+		source = OlistSource[FactOrderItems]
+

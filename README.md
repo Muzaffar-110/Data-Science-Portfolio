@@ -26,7 +26,7 @@ A reproducible analysis of 99,441 Brazilian marketplace orders using Power BI mo
 - **8.1%** of delivered orders with delivery dates arrived after the estimate.
 - Late deliveries averaged **2.57/5** in reviews versus **4.29/5** for on-time or early deliveries; this is descriptive association, not a causal result.
 - Includes a four-page offline dashboard, study guide and reproducible scripts. Raw source data is excluded under its noncommercial share-alike license.
-- No profitability claim is made because cost and margin data are not available. Power BI Desktop was unavailable for native report rendering; the included dashboard is HTML, with Power Query/DAX/model authoring assets.
+- No profitability claim is made because cost and margin data are not available. The [editable five-page Power BI report](olist-business-intelligence/powerbi/native/) opened and refreshed in Desktop. The four-page HTML dashboard is also available.
 
 **Explore the project:** [Project overview](olist-business-intelligence/README.md) · [Verified findings](olist-business-intelligence/docs/FINDINGS.md) · [Data model](olist-business-intelligence/powerbi/MODEL.md) · [Offline dashboard](olist-business-intelligence/Dashboard.html) · [Study guide](olist-business-intelligence/docs/STUDY_GUIDE.md)
 

@@ -1,0 +1,54 @@
+{
+  "name": "OlistNight",
+  "dataColors": [
+    "#49DDF1",
+    "#25BDA6",
+    "#7C9EFF",
+    "#FFBA70"
+  ],
+  "background": "#0B192C",
+  "foreground": "#ECF7FA",
+  "tableAccent": "#25BDA6",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#152C43"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#ECF7FA"
+              }
+            },
+            "fontSize": 13
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B192C"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

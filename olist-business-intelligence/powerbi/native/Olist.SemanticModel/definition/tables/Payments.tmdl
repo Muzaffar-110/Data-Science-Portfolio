@@ -1,0 +1,45 @@
+table Payments
+	lineageTag: ed0abd7a-266f-4452-9c7f-dcab6e9f05de
+
+	measure 'Payment value' = SUM(Payments[payment_value])
+		formatString: "R$" #,0.00
+		lineageTag: 8b4a372d-a456-4788-a185-6dcf7c6bdeca
+
+	column order_id
+		dataType: string
+		lineageTag: 9fc1bdce-e7b7-4eae-b4d6-ff6ec0a1e492
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column payment_sequential
+		dataType: int64
+		lineageTag: fe3187a7-7233-4b3e-8e7f-5f9aa2d7f75a
+		summarizeBy: none
+		sourceColumn: payment_sequential
+
+	column payment_value
+		dataType: decimal
+		lineageTag: d3c84b75-7176-4767-b285-a7790d1947b1
+		summarizeBy: none
+		sourceColumn: payment_value
+
+	column payment_type
+		dataType: string
+		lineageTag: 94314731-df2c-4826-9769-394a06ef5eaa
+		summarizeBy: none
+		sourceColumn: payment_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_installments
+		dataType: string
+		lineageTag: c3dfb268-d743-4be2-ae00-cece8b18c532
+		summarizeBy: none
+		sourceColumn: payment_installments
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Payments = m
+		mode: import
+		source = OlistSource[FactPayments]
+

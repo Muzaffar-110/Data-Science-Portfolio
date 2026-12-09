@@ -1,0 +1,35 @@
+table Sellers
+	lineageTag: a23b5e93-19c3-46e7-b9ba-1fcfb5dc215f
+
+	column seller_id
+		dataType: string
+		lineageTag: f06628b4-102a-48bb-a5f0-d16d6a9a62e6
+		summarizeBy: none
+		sourceColumn: seller_id
+
+	column seller_state
+		dataType: string
+		lineageTag: efb2f932-c894-472e-b6cc-4f8eb2607d36
+		summarizeBy: none
+		sourceColumn: seller_state
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: c15ae350-f0f4-4089-957a-511439882d6f
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: aab672b3-684d-4eed-83d9-7aa8259385f8
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sellers = m
+		mode: import
+		source = OlistSource[DimSeller]
+

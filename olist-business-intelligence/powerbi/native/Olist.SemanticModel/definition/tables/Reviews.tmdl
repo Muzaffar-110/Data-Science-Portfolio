@@ -1,0 +1,33 @@
+table Reviews
+	lineageTag: 671f58b3-39ca-4c6f-8205-d97211b3cc1a
+
+	measure 'Order review score' = AVERAGE(Reviews[mean_review_score])
+		formatString: 0.00
+		lineageTag: cd15089d-254f-4fc8-9211-647b01eb8385
+
+	measure 'Reviewed orders' = COUNTROWS(Reviews)
+		formatString: #,0
+		lineageTag: d8c65de4-52fb-42bb-99db-6fc9030929a9
+
+	column order_id
+		dataType: string
+		lineageTag: b041bccc-611e-4be7-aaf9-cb5c4dd5b292
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column mean_review_score
+		dataType: double
+		lineageTag: 58fa5bcf-3386-4105-ae3f-6dd308dee0be
+		summarizeBy: none
+		sourceColumn: mean_review_score
+
+	column review_rows
+		dataType: int64
+		lineageTag: 673f35ce-e6bc-4109-895a-57aa05900c3f
+		summarizeBy: none
+		sourceColumn: review_rows
+
+	partition Reviews = m
+		mode: import
+		source = OlistSource[FactReviewsByOrder]
+

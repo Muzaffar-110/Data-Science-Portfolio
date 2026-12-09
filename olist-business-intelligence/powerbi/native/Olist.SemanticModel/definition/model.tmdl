@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Orders","Items","Payments","Reviews","Products","Sellers","Customers","DatasetPath","OlistSource"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table Orders
+ref table Items
+ref table Payments
+ref table Reviews
+ref table Products
+ref table Sellers
+ref table Customers
+ref table DateTableTemplate_547e0a88-979c-474a-89a2-4a8abd280505
+ref table LocalDateTable_ca3496c0-06f5-49fd-b6b0-c5a1005ca6d9
+ref table LocalDateTable_720215f4-3d9d-4f59-a093-62a77f59f7e0
+ref table LocalDateTable_453f5619-4a82-4314-b15c-d4119050b5d9
+ref table LocalDateTable_6c2f32bf-8478-4dc6-a854-601040e2813d
+ref table LocalDateTable_9b52186d-fd0f-49f9-86d7-26b722a0e7a4
+ref table LocalDateTable_7c0f9ad3-ee46-4634-8564-37e3960ff79a
+

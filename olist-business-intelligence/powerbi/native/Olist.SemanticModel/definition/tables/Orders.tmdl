@@ -1,0 +1,159 @@
+table Orders
+	lineageTag: 5cbf7931-1739-4bed-b4e0-ed5777dce963
+
+	measure 'Order count' = COUNTROWS(Orders)
+		formatString: #,0
+		lineageTag: bd931f86-8013-4696-9d8e-29f477bcba28
+
+	measure 'Delivered orders' = CALCULATE([Order count],Orders[order_status]="delivered")
+		formatString: #,0
+		lineageTag: e67fea73-d864-4569-ad40-23d2cce4d51e
+
+	measure 'Late share' = DIVIDE(CALCULATE([Order count],Orders[delivery_group]="Late"),CALCULATE([Order count],Orders[delivery_group] IN {"Late","On time or early"}))
+		formatString: 0.0%
+		lineageTag: a166d383-c246-42e8-aae3-757b2f3599f1
+
+	measure 'Delivered AOV' = DIVIDE(CALCULATE([Merchandise GMV],Orders[order_status]="delivered"),[Delivered orders])
+		formatString: "R$" #,0.00
+		lineageTag: 56e389f6-abb2-4d6e-9458-70ef1faff445
+
+	column order_id
+		dataType: string
+		lineageTag: e4693bdf-24ab-47a1-a458-f3f4ddabcb89
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: 8711f79e-724c-4e7a-8d07-6ca78ab4dfa5
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+	column order_status
+		dataType: string
+		lineageTag: 1e9eb08f-c7a4-4705-8bb1-0d08127e046b
+		summarizeBy: none
+		sourceColumn: order_status
+
+	column customer_state
+		dataType: string
+		lineageTag: b6f8d9c1-ebd8-4e5a-a3b9-76834b45230f
+		summarizeBy: none
+		sourceColumn: customer_state
+
+	column order_purchase_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a8597ead-507e-42a8-b8a0-09ef8d4df8b0
+		summarizeBy: none
+		sourceColumn: order_purchase_date
+
+		variation Variation
+			isDefault
+			relationship: 6a633cc2-3f1c-4c15-b428-abafe000e86d
+			defaultHierarchy: LocalDateTable_ca3496c0-06f5-49fd-b6b0-c5a1005ca6d9.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column purchase_month
+		dataType: string
+		lineageTag: d05d99ea-76cc-47cd-8851-682fbafb90ed
+		summarizeBy: none
+		sourceColumn: purchase_month
+
+	column delivery_variance_days
+		dataType: double
+		lineageTag: 5d27fcbe-6331-43eb-a1a9-b413f5f67f33
+		summarizeBy: sum
+		sourceColumn: delivery_variance_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_group
+		dataType: string
+		lineageTag: 02980e0c-4eaf-425f-8808-5049a30e1307
+		summarizeBy: none
+		sourceColumn: delivery_group
+
+	column customer_id
+		dataType: string
+		lineageTag: bc88f83a-f325-42ca-b14d-6cd5b0c2cee0
+		summarizeBy: none
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 733917ca-b4d4-45ac-b202-9a3331dba1d2
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		variation Variation
+			isDefault
+			relationship: 6a51295d-001e-4d4b-a4ed-12dc8da9cf1c
+			defaultHierarchy: LocalDateTable_720215f4-3d9d-4f59-a093-62a77f59f7e0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 41b8b106-66cc-405a-a5f9-ffa2f230f7de
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		variation Variation
+			isDefault
+			relationship: a99ba79c-dcae-4195-a6f5-516475ab5917
+			defaultHierarchy: LocalDateTable_453f5619-4a82-4314-b15c-d4119050b5d9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b063d936-8425-46b3-b313-e89bd0315aad
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		variation Variation
+			isDefault
+			relationship: e0a164a7-8cb4-4ce1-94f9-6b0735db4207
+			defaultHierarchy: LocalDateTable_6c2f32bf-8478-4dc6-a854-601040e2813d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4e12da5e-99a6-43a0-9caa-79f8d4ea72df
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		variation Variation
+			isDefault
+			relationship: 60f006cc-2844-400c-a741-29e1bb8f846e
+			defaultHierarchy: LocalDateTable_9b52186d-fd0f-49f9-86d7-26b722a0e7a4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 12d44ee4-5f1c-47cf-a793-19a28227fcee
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		variation Variation
+			isDefault
+			relationship: 7df789d3-8564-43d4-877e-2ff0eb25ea9f
+			defaultHierarchy: LocalDateTable_7c0f9ad3-ee46-4634-8564-37e3960ff79a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Orders = m
+		mode: import
+		source = let o=OlistSource[DimOrder], m=Table.AddColumn(o,"purchase_month",each Date.ToText([order_purchase_date],"yyyy-MM"),type text) in Table.AddColumn(m,"delivery_group",each if [order_status]<>"delivered" or [delivery_variance_days]=null then "Unclassified" else if [delivery_variance_days]>0 then "Late" else "On time or early",type text)
+
