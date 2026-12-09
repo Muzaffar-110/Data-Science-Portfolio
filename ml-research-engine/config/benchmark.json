@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "approval": "local-public-benchmark",
+  "tasks": ["wine", "wdbc", "digits"],
+  "seed": 52019,
+  "arms": ["prior", "direct", "boost", "random", "adaptive"],
+  "estimate_fraction": 0.25,
+  "screen_draws": 4,
+  "promote": 2,
+  "estimated_gain_margin": 0.01,
+  "maximum_task_harm": 0.03,
+  "blend_gain": 0.005,
+  "budget": {"task_arm_wall_seconds": 180, "worker_mib": 900, "thread_count": 1, "fits": 11, "attempts_per_fit": 2}
+}

@@ -1,0 +1,22 @@
+# Dataset attribution and method sources
+
+The benchmark uses numeric arrays distributed with the installed scikit-learn package. The report and SQLite include derived splits, class indices, labels/predictions and diagnostics. Changes for this benchmark include stratified repartitioning, sequential row identifiers, label encoding and local fitted preprocessing. The digit features are treated as tabular cell measurements. These are research use cases. No clinical or competition deployment was evaluated.
+
+| Dataset and creators | Observations and scope | Primary source |
+|---|---|---|
+| Aeberhard, S. and Forina, M. (1992), Wine | 178 chemical analyses, 13 numeric features, three cultivars | [UCI and dataset licence](https://archive.ics.uci.edu/dataset/109/wine) · [DOI](https://doi.org/10.24432/C5PC7J) |
+| Wolberg, W., Mangasarian, O., Street, N. and Street, W. (1993), Breast Cancer Wisconsin (Diagnostic) | 569 observations, 30 measurements from digitised aspirates, two classes. Local class order is malignant then benign. | [UCI and dataset licence](https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic) · [DOI](https://doi.org/10.24432/C5DW2B) |
+| Alpaydin, E. and Kaynak, C. (1998), Optical Recognition of Handwritten Digits | sklearn supplies 1,797 examples from the UCI test portion. This study defines an independent row partition within that subset. Writer IDs are unavailable here; original writer-separated task performance cannot be inferred. | [UCI and dataset licence](https://doi.org/10.24432/C50P49) · [sklearn loader](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_digits.html) |
+
+UCI lists each dataset under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). This attribution applies to the derived benchmark evidence. Each future dataset, privately shared annotation or competition has its own terms.
+
+| Source | Evidence, reuse and caveat |
+|---|---|
+| [Bergstra and Bengio, 2012](https://jmlr.org/papers/v13/bergstra12a.html) | Random sampling is a meaningful fixed-budget control; the original grid comparisons do not predict our results. |
+| [Jamieson and Talwalkar, 2016](https://proceedings.mlr.press/v51/jamieson16.html) | Adaptive resource allocation motivates cheap screening and selective promotion. Learning curves can cross; the paper's bounds do not establish validity of our 4→2 rule. |
+| [Cawley and Talbot, 2010](https://jmlr.org/papers/v11/cawley10a.html) | Optimising a noisy selection criterion can bias evaluation. The engine reserves labelled rows from the planner and freezes all choices before scoring. |
+| [Michael Jahrer, Porto Seguro first-place solution](https://www.kaggle.com/competitions/porto-seguro-safe-driver-prediction/writeups/michael-jahrer-1st-place-with-representation-learn) | The winner reported benefits from simple averaging across differently trained models in a ranking task. Used as a testable ensemble idea. We copied no competitor code, private discussion, competition data or weights. |
+| [scikit-learn estimators](https://scikit-learn.org/stable/supervised_learning.html) · [project licence](https://github.com/scikit-learn/scikit-learn/blob/main/COPYING) | Reuse existing sklearn pipelines, imputer, PCA, supervised filter, polynomial features, logistic regression, neighbours, forest and histogram boosting. The respective model cards record their assumptions and limitations. |
+| [FLAML AutoML](https://microsoft.github.io/FLAML/docs/Use-Cases/Task-Oriented-AutoML/) · [AutoGluon Tabular](https://auto.gluon.ai/stable/tutorials/tabular/tabular-quick-start.html) | Both are credible native-portfolio comparators. Neither was installed in the tested image or present as a locally built wheel. No package was downloaded or benchmark result invented. A separate pinned offline environment and fair process budgets are acceptance conditions. |
+
+Nine new method/winner cards in config/cards.json become source records in the experiment store. Eleven earlier human-assisted cards for AIDE, RD-Agent, MLE-bench, OpenML, Optuna, CatBoost, LightGBM, XGBoost, AutoGluon, FLAML and polynomial features remain in config/research_library_v06.json with their original context, licence notes and limitations. This reference file preserves earlier research. Automatic literature discovery and executing arbitrary research code are outside this candidate.

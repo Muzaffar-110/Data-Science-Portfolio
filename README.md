@@ -25,6 +25,12 @@ A reproducible analysis of 99,441 Brazilian marketplace orders using a five-page
 
 **Explore the project:** [Project overview](olist-business-intelligence/README.md) · [Verified findings](olist-business-intelligence/docs/FINDINGS.md) · [Native Power BI report and screenshots](olist-business-intelligence/powerbi/native/README.md) · [Reproduction and SQL checks](olist-business-intelligence/README.md#reproduce-the-analysis-and-refresh-power-bi)
 
+### [ML Research Engine](ml-research-engine/)
+
+An offline classification study comparing adaptive model selection with fixed baselines and equal-budget random search. Fixed logistic regression achieved the lowest mean log loss (0.07202) across three datasets. Adaptive selection scored 0.07477, ahead of random search at 0.09652.
+
+[Benchmark, architecture and reproduction](ml-research-engine/README.md)
+
 ## Technical skills demonstrated
 
 - **Programming and data:** Python, JavaScript/Node.js, pandas, NumPy
