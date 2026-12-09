@@ -18,6 +18,6 @@ Each page uses the shared theme with page-level overrides from [the five palette
 
 ## Desktop validation
 
-The local dataset refreshed and all five pages rendered. Desktop displayed R$13.59M merchandise GMV, R$137.04 delivered AOV, 8.1% late share, 2,997 repeat customers and 3,095 active sellers. Selecting Repeat changed the repeat-share card from 3.1% to 100% and clearing it restored the baseline. The screenshots show the unfiltered pages. A PBIX copy was saved locally with its imported model. Synchronized slicers, drill-through, custom report-page tooltips, bookmarks, reset buttons and DAX-driven formatting are outside the verified interaction set.
+The local dataset refreshed and all five pages rendered. Desktop displayed R$13.59M merchandise GMV, R$137.04 delivered AOV, 8.1% late share, 2,997 repeat customers and 3,095 active sellers. Selecting One order showed zero repeat customers and 0.0% repeat share. Selecting Repeat changed the repeat-share card from 3.1% to 100% and clearing it restored the baseline. The screenshots show the unfiltered pages. A PBIX copy was saved locally with its imported model. Synchronized slicers, drill-through, custom report-page tooltips, bookmarks, reset buttons and DAX-driven formatting are outside the verified interaction set.
 
 See the [study notes](../../docs/STUDY_GUIDE.md), [findings](../../docs/FINDINGS.md) and [source license](../../DATA_LICENSE.md) for analytical methods, source attribution and limitations.

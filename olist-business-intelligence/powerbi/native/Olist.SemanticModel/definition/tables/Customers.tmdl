@@ -5,7 +5,7 @@ table Customers
 		formatString: #,0
 		lineageTag: cdaa35a6-a130-476f-96a2-683b0c59067b
 
-	measure 'Repeat customers' = CALCULATE([Customers observed],Customers[frequency_band]="Repeat")
+	measure 'Repeat customers' = COALESCE(CALCULATE([Customers observed],KEEPFILTERS(Customers[frequency_band]="Repeat")),0)
 		formatString: #,0
 		lineageTag: 36b8f686-901a-4b0c-8546-400d94c1ecdc
 

@@ -5,15 +5,15 @@ table Orders
 		formatString: #,0
 		lineageTag: bd931f86-8013-4696-9d8e-29f477bcba28
 
-	measure 'Delivered orders' = CALCULATE([Order count],Orders[order_status]="delivered")
+	measure 'Delivered orders' = CALCULATE([Order count],KEEPFILTERS(Orders[order_status]="delivered"))
 		formatString: #,0
 		lineageTag: e67fea73-d864-4569-ad40-23d2cce4d51e
 
-	measure 'Late share' = DIVIDE(CALCULATE([Order count],Orders[delivery_group]="Late"),CALCULATE([Order count],Orders[delivery_group] IN {"Late","On time or early"}))
+	measure 'Late share' = DIVIDE(COALESCE(CALCULATE([Order count],KEEPFILTERS(Orders[delivery_group]="Late")),0),CALCULATE([Order count],KEEPFILTERS(Orders[delivery_group] IN {"Late","On time or early"})))
 		formatString: 0.0%
 		lineageTag: a166d383-c246-42e8-aae3-757b2f3599f1
 
-	measure 'Delivered AOV' = DIVIDE(CALCULATE([Merchandise GMV],Orders[order_status]="delivered"),[Delivered orders])
+	measure 'Delivered AOV' = DIVIDE(CALCULATE([Merchandise GMV],KEEPFILTERS(Orders[order_status]="delivered")),[Delivered orders])
 		formatString: "R$" #,0.00
 		lineageTag: 56e389f6-abb2-4d6e-9458-70ef1faff445
 
