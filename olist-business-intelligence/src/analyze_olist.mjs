@@ -22,7 +22,14 @@ function parseCsv(s) {
   if(field.length || row.length) {row.push(field.replace(/\r$/,''));rows.push(row);}
   const headers=rows.shift().map((h,i)=>i===0?h.replace(/^\uFEFF/,''):h); return rows.map(a=>Object.fromEntries(headers.map((h,i)=>[h,a[i]??''])));
 }
-function load(k){return parseCsv(zlib.gunzipSync(fs.readFileSync(path.join(root,names[k]))).toString('utf8'));}
+function load(key) {
+  const compressed = path.join(root, names[key]);
+  const extracted = compressed.slice(0, -3);
+  const content = fs.existsSync(extracted)
+    ? fs.readFileSync(extracted)
+    : zlib.gunzipSync(fs.readFileSync(compressed));
+  return parseCsv(content.toString('utf8'));
+}
 const orders=load('orders'), items=load('items'), payments=load('payments'), reviews=load('reviews'), customers=load('customers'), sellers=load('sellers'), products=load('products'), categories=load('categories');
 const by=(a,k)=>new Map(a.map(x=>[x[k],x]));
 const custById=by(customers,'customer_id'), sellerById=by(sellers,'seller_id'), productById=by(products,'product_id'), catByName=by(categories,'product_category_name');
